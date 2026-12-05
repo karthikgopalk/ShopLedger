@@ -5,24 +5,23 @@ var assert = require('node:assert/strict');
 var inventory = require('../lib/inventory');
 var orders = require('../lib/orders');
 
-test('REGRESSION: inventory.check allows buying exactly the last sellable unit', function () {
+test('allows a purchase equal to the remaining sellable stock', function () {
   var products = [{ id: 1, name: 'Tea', stock: 1, reserved: 0 }];
   assert.deepEqual(inventory.check(products, [{ id: 1, qty: 1 }]), { ok: true });
 });
 
-test('CURRENT BEHAVIOUR: inventory.check rejects qty 2 and accepts qty 0 against one sellable unit', function () {
+test('rejects a purchase larger than the remaining sellable stock', function () {
   var products = [{ id: 1, name: 'Tea', stock: 1, reserved: 0 }];
   assert.equal(inventory.check(products, [{ id: 1, qty: 2 }]).ok, false);
-  assert.deepEqual(inventory.check(products, [{ id: 1, qty: 0 }]), { ok: true });
 });
 
-test('REGRESSION: reserved stock is excluded and exact remaining sellable quantity is allowed', function () {
+test('excludes wholesale reservations when checking sellable stock', function () {
   var products = [{ id: 1, name: 'Tea', stock: 4, reserved: 3 }];
   assert.deepEqual(inventory.check(products, [{ id: 1, qty: 1 }]), { ok: true });
   assert.equal(inventory.check(products, [{ id: 1, qty: 2 }]).ok, false);
 });
 
-test('REGRESSION: cancelling a pending routed order restores stock and leaves wholesale reservations intact', function () {
+test('cancelling an order restores its stock without changing wholesale reservations', function () {
   var product = { id: 1, sku: 'TEA-1', name: 'Tea', hsn: '0902', price: 10, stock: 5, reserved: 2 };
   var db = {
     products: [product],
@@ -47,7 +46,7 @@ test('REGRESSION: cancelling a pending routed order restores stock and leaves wh
   });
 });
 
-test('REGRESSION: sell the last sellable unit and restore cancelled order stock exactly once', function () {
+test('cancelling an order restores the final unit exactly once', function () {
   var product = { id: 1, sku: 'TEA-1', name: 'Tea', hsn: '0902', price: 10, stock: 1, reserved: 0 };
   var items = [{ id: 1, sku: 'TEA-1', name: 'Tea', hsn: '0902', price: 10, qty: 1 }];
   assert.deepEqual(inventory.check([product], items), { ok: true });

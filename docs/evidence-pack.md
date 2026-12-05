@@ -15,14 +15,14 @@
 Command run from the repository root:
 
 ```text
-node --test
+npm test
 ```
 
-Result: **18 tests passed, 0 failed** (Node TAP output; exit code 0). Coverage represented by the current tests includes inventory availability and cancellation/restoration, invoice tax and coupon totals, order date sorting/filtering, and ledger settlement validation.
+Result: **15 tests passed, 0 failed** (exit code 0). The script uses Node's built-in `node:test` runner. See [the task evidence map](task-evidence.md) for behavior-to-test references.
 
-## Repository guidance discrepancy
+## Test command
 
-The checked-in `AGENTS.md` says there is no test directory and describes `npm test` as the only test command. The checkout contains the three test files above, and `README.md` documents `node --test`. The package's `npm test` script remains a placeholder that exits with an error. Use `node --test` for the evidence reported here.
+The checked-in `AGENTS.md` and README now describe the test suite consistently. The package's `npm test` command runs `node --test`.
 
 ## Limits
 

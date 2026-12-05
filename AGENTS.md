@@ -2,13 +2,13 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Node.js/Express point-of-sale app. `server.js` starts the app; `routes/` contains API routers; `lib/` holds order, inventory, pricing, tax, ledger, invoice, report, date, coupon, and storage logic. `public/` contains the browser UI and assets. `config.js` holds shop and application settings, while `data/db.json` is the local JSON database. `docs/architecture.svg` diagrams the current architecture. No test directory is present.
+This repository is a Node.js/Express point-of-sale app. `server.js` starts the app; `routes/` contains API routers; `lib/` holds order, inventory, pricing, tax, ledger, invoice, report, date, coupon, and storage logic. `public/` contains the browser UI and assets. `config.js` holds shop and application settings, while `data/db.json` is the local JSON database. `docs/architecture.svg` diagrams the current architecture. `test/` contains Node's built-in `node:test` regression tests.
 
 ## Build, Test, and Development Commands
 
 - `npm install` installs dependencies recorded by `package.json` and `package-lock.json`.
 - `npm start` runs the Express server on port 3000 by default; set `PORT` to choose another port.
-- `npm test` is currently a placeholder that exits with an error; there is no configured test suite.
+- `npm test` runs the regression suite with Node's built-in test runner.
 
 Run the app locally at `http://localhost:3000`. Do not use production database contents for experiments; the app writes directly to `data/db.json`.
 
@@ -18,7 +18,7 @@ Follow the existing CommonJS JavaScript style: two-space indentation, semicolons
 
 ## Testing Guidelines
 
-There is no test framework or coverage requirement configured. For changes, manually exercise affected routes and browser flows, including invalid input and failure cases. Add tests only after selecting and configuring a project test framework; do not treat the current `npm test` placeholder as verification.
+No third-party test framework or coverage requirement is configured. Add focused regression tests with `node:test` for business-logic changes, and manually exercise affected routes and browser flows when relevant. Use `npm test` for automated verification.
 
 ## Commits and Pull Requests
 

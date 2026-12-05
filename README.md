@@ -13,4 +13,8 @@ The live `data/db.json` file is ignored by Git because it contains customer and 
 
 ## Tests
 
-Run the test suite with `node --test`.
+Run the regression suite with `npm test` (Node's built-in test runner).
+
+## Regression evidence
+
+The tests cover inventory availability and cancellation, invoice totals across GST slabs and coupon cases, order date sorting and filtering, and customer settlement validation. See [the task evidence map](docs/task-evidence.md) for the relevant test files and behaviors.
